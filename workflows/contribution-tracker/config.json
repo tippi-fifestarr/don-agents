@@ -1,0 +1,8 @@
+{
+  "donAgentsAddress": "0xF61a5466cFD57c7b5AB2ee089707E9AC3C5A3276",
+  "chainSelectorName": "ethereum-testnet-sepolia-base-1",
+  "gasLimit": "200000",
+  "schedule": "0 0 */3 * * *",
+  "repoOwner": "rdobbeck",
+  "repoName": "deal-or-not"
+}

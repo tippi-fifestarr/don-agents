@@ -1,0 +1,12 @@
+# CRE Project Settings — DON Agents
+# Required for `cre workflow simulate` to work.
+
+staging-settings:
+  rpcs:
+    - chain-name: ethereum-testnet-sepolia-base-1
+      url: https://sepolia.base.org
+
+production-settings:
+  rpcs:
+    - chain-name: ethereum-testnet-sepolia-base-1
+      url: https://sepolia.base.org

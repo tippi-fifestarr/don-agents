@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --neon-cyan: #00f0ff;
+  --neon-pink: #ff2d95;
+  --neon-gold: #ffd700;
+  --neon-green: #39ff14;
+  --neon-purple: #b347ea;
+  --neon-orange: #ff6b35;
+  --surface: #111118;
+  --surface-2: #1a1a25;
+  --border: #2a2a3a;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-mono), "Courier New", monospace;
+  background: #0a0a0f;
+  color: #e0e0e0;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 240, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(255, 45, 149, 0.03) 0%, transparent 50%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.06) 0px,
+    rgba(0, 0, 0, 0.06) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.neon-text {
+  text-shadow: 0 0 7px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 42px rgba(0, 240, 255, 0.3);
+}
+
+.neon-border {
+  box-shadow: 0 0 5px rgba(0, 240, 255, 0.3), inset 0 0 5px rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+@keyframes neon-pulse {
+  0%, 100% { box-shadow: 0 0 5px var(--neon-cyan), 0 0 15px rgba(0, 240, 255, 0.3); }
+  50% { box-shadow: 0 0 10px var(--neon-cyan), 0 0 30px rgba(0, 240, 255, 0.5), 0 0 50px rgba(0, 240, 255, 0.2); }
+}
+
+.neon-pulse { animation: neon-pulse 2s ease-in-out infinite; }
+
+.badge-auditor { background: rgba(255, 45, 149, 0.15); color: var(--neon-pink); border: 1px solid rgba(255, 45, 149, 0.4); }
+.badge-player { background: rgba(0, 240, 255, 0.15); color: var(--neon-cyan); border: 1px solid rgba(0, 240, 255, 0.4); }
+.badge-dev { background: rgba(57, 255, 20, 0.15); color: var(--neon-green); border: 1px solid rgba(57, 255, 20, 0.4); }
+.badge-marketing { background: rgba(255, 215, 0, 0.15); color: var(--neon-gold); border: 1px solid rgba(255, 215, 0, 0.4); }
+.badge-artist { background: rgba(179, 71, 234, 0.15); color: var(--neon-purple); border: 1px solid rgba(179, 71, 234, 0.4); }
+.badge-banker { background: rgba(255, 107, 53, 0.15); color: var(--neon-orange); border: 1px solid rgba(255, 107, 53, 0.4); }
+
+input[type="text"] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: #e0e0e0;
+  padding: 0.6rem 0.8rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+input[type="checkbox"]:checked {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.15);
+}
+
+input[type="checkbox"]:checked::after {
+  content: "✓";
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  color: var(--neon-cyan);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out forwards;
+  opacity: 0;
+}

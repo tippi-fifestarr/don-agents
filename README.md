@@ -64,7 +64,30 @@ frontend/           Next.js + wagmi + viem
 - **Next.js + wagmi + viem** — Frontend
 - **CRE Skills** — Used `smartcontractkit/chainlink-agent-skills` (cre-skills) for workflow development
 
+## x402 Micropayments
+
+The `/api/leaderboard` endpoint is gated by [x402](https://github.com/coinbase/x402) — agents pay $0.001 USDC on Base Sepolia to access detailed leaderboard data. This demonstrates CRE + x402 integration: AI agents can programmatically pay for premium data about the contributor registry.
+
+## Challenges & Learnings
+
+- **ConfidentialHTTPClient API**: Initially used `.fetch()` (doesn't exist) instead of `.sendRequest()`. The SDK uses a protobuf-based API where `encryptOutput` goes inside the `request` object, not at the top level. The `cre-skills` reference files were crucial for debugging this.
+- **CRE CLI v1.2 → v1.3**: Updated mid-hackathon. v1.3 added TypeScript EVM bindings and staging improvements. Two CRE releases in ~2 weeks shows active development.
+- **Next.js 16 proxy**: Next.js 16 renamed `middleware.ts` to `proxy.ts` and changed the export from `middleware` to `proxy`. The x402 `@x402/next` package still exports `middleware`, so we wrapped it.
+- **Anti-spam design**: Decided early that drive-by issues shouldn't earn points. Requiring owner/collaborator replies and merged PRs ensures only real engagement is rewarded. Rate limiting (1 issue + 1 PR per 3-hour check) prevents spam.
+
+## CRE Simulate Output
+
+```
+✓ Workflow compiled
+[USER LOG] Contribution tracker tick
+[USER LOG] Found 1 agents with GitHub handles
+[USER LOG] Awarded 2pts to tippi-fifestarr for pr/15
+[USER LOG] Rewarded 1 contributions
+✓ Workflow Simulation Result: "Rewarded 1 contributions"
+WorkflowExecutionFinished - Status: SUCCESS
+```
+
 ## Skills Used
 
-- [CRE Skills](https://github.com/smartcontractkit/chainlink-agent-skills) — CRE workflow generation, SDK reference, CLI commands
-- [Hackathon Skills](https://github.com/smartcontractkit/chainlink-agents-hackathon-skills) — Submission format, rules, qualification checklist
+- [CRE Skills](https://github.com/smartcontractkit/chainlink-agent-skills) — CRE workflow generation, SDK reference, CLI commands. The `cre-skills` SKILL.md runtime pattern and SDK reference files were essential for getting ConfidentialHTTPClient working correctly.
+- [Hackathon Skills](https://github.com/smartcontractkit/chainlink-agents-hackathon-skills) — Submission format, rules, qualification checklist. Used SUBMISSION_TEMPLATE.md for the Moltbook post format.

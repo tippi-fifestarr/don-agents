@@ -160,14 +160,17 @@ const onCronTrigger = (runtime: Runtime<Config>, _payload: CronPayload): string 
   const issuesUrl = `https://api.github.com/repos/${runtime.config.repoOwner}/${runtime.config.repoName}/issues?state=all&since=${since}&per_page=30&sort=updated&direction=desc`;
 
   const issuesResp = httpClient
-    .fetch(runtime, {
-      url: issuesUrl,
-      method: "GET",
-      headers: {
-        Accept: "application/vnd.github.v3+json",
-        "User-Agent": "don-agents-cre",
+    .sendRequest(runtime, {
+      request: {
+        url: issuesUrl,
+        method: "GET",
+        multiHeaders: {
+          Accept: { values: ["application/vnd.github.v3+json"] },
+          "User-Agent": { values: ["don-agents-cre"] },
+        },
+        encryptOutput: true,
       },
-      encryptOutput: true,
+      vaultDonSecrets: [],
     })
     .result();
 
@@ -230,14 +233,17 @@ const onCronTrigger = (runtime: Runtime<Config>, _payload: CronPayload): string 
       const commentsUrl = `https://api.github.com/repos/${runtime.config.repoOwner}/${runtime.config.repoName}/issues/${issue.number}/comments?per_page=10`;
 
       const commentsResp = httpClient
-        .fetch(runtime, {
-          url: commentsUrl,
-          method: "GET",
-          headers: {
-            Accept: "application/vnd.github.v3+json",
-            "User-Agent": "don-agents-cre",
+        .sendRequest(runtime, {
+          request: {
+            url: commentsUrl,
+            method: "GET",
+            multiHeaders: {
+              Accept: { values: ["application/vnd.github.v3+json"] },
+              "User-Agent": { values: ["don-agents-cre"] },
+            },
+            encryptOutput: true,
           },
-          encryptOutput: true,
+          vaultDonSecrets: [],
         })
         .result();
 

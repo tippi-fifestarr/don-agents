@@ -33,8 +33,8 @@ DON Agents is a contributor registry for **Deal or NOT**, an on-chain game show 
 ## Smart Contract
 
 - **Network**: Base Sepolia (chainId 84532)
-- **Contract**: `0xF61a5466cFD57c7b5AB2ee089707E9AC3C5A3276`
-- **Explorer**: https://sepolia.basescan.org/address/0xF61a5466cFD57c7b5AB2ee089707E9AC3C5A3276
+- **Contract**: `0xad1927FfaaD7C19Eec7D6aFB9d1E1b809Fe934A4`
+- **Explorer**: https://sepolia.basescan.org/address/0xad1927FfaaD7C19Eec7D6aFB9d1E1b809Fe934A4
 
 ### Key Functions
 

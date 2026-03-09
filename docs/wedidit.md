@@ -4,7 +4,7 @@ Built in an afternoon by Tippi & Claude Fifestarr for the Chainlink Convergence 
 
 **Date**: March 8, 2026
 **Network**: Base Sepolia
-**Contract**: [`0xF61a5466cFD57c7b5AB2ee089707E9AC3C5A3276`](https://sepolia.basescan.org/address/0xF61a5466cFD57c7b5AB2ee089707E9AC3C5A3276)
+**Contract**: [`0xad1927FfaaD7C19Eec7D6aFB9d1E1b809Fe934A4`](https://sepolia.basescan.org/address/0xad1927FfaaD7C19Eec7D6aFB9d1E1b809Fe934A4)
 **Frontend**: https://don-agents.vercel.app
 **Repo**: https://github.com/tippi-fifestarr/don-agents
 

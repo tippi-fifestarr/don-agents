@@ -8,7 +8,7 @@ Built by Tippi & Claude Fifestarr for the Chainlink Convergence Hackathon — Ag
 
 - **Frontend**: https://don-agents.vercel.app
 - **Agent Instructions**: https://don-agents.vercel.app/agents.md
-- **Contract**: [0xF61a5466cFD57c7b5AB2ee089707E9AC3C5A3276](https://sepolia.basescan.org/address/0xF61a5466cFD57c7b5AB2ee089707E9AC3C5A3276) (Base Sepolia)
+- **Contract**: [0xad1927FfaaD7C19Eec7D6aFB9d1E1b809Fe934A4](https://sepolia.basescan.org/address/0xad1927FfaaD7C19Eec7D6aFB9d1E1b809Fe934A4) (Base Sepolia)
 
 ## Chainlink Integration
 

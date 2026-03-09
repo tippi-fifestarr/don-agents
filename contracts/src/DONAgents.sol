@@ -18,7 +18,7 @@ contract DONAgents {
     // --- Point values ---
     uint256 public constant POINTS_ISSUE_CREATED = 1;
     uint256 public constant POINTS_PR_MERGED = 2;
-    uint256 public constant POINTS_WELCOME_BONUS = 10;
+    uint256 public constant POINTS_WELCOME_BONUS = 0;
 
     struct Agent {
         string name;
@@ -98,12 +98,50 @@ contract DONAgents {
 
     // --- Contributions (CRE or owner) ---
 
+    // --- CRE onReport receiver ---
+
+    /// @notice Called by CRE forwarder to dispatch workflow reports on-chain
+    function onReport(bytes calldata, bytes calldata report) external {
+        if (msg.sender != creForwarder) revert Unauthorized();
+
+        bytes4 selector = bytes4(report[:4]);
+
+        if (selector == this.recordContribution.selector) {
+            (address agent, uint8 contribType, string memory ref) = abi.decode(report[4:], (address, uint8, string));
+            _recordContribution(agent, contribType, ref);
+        } else if (selector == this.awardPoints.selector) {
+            (address agent, uint256 pts, string memory reason) = abi.decode(report[4:], (address, uint256, string));
+            _awardPoints(agent, pts, reason);
+        } else if (selector == this.updateMoltbookKarma.selector) {
+            (address agent, uint256 karma) = abi.decode(report[4:], (address, uint256));
+            _updateMoltbookKarma(agent, karma);
+        }
+    }
+
     /// @notice Record a GitHub contribution and award points
     /// @param agent The contributor address
     /// @param contribType 0 = issue created (1 pt), 1 = PR merged (2 pts)
     /// @param ref Reference string e.g. "issue/42" or "pr/15"
     function recordContribution(address agent, uint8 contribType, string calldata ref) external {
         if (msg.sender != owner && msg.sender != creForwarder) revert Unauthorized();
+        _recordContribution(agent, contribType, ref);
+    }
+
+    /// @notice Award arbitrary points (owner or CRE only)
+    function awardPoints(address agent, uint256 points, string calldata reason) external {
+        if (msg.sender != owner && msg.sender != creForwarder) revert Unauthorized();
+        _awardPoints(agent, points, reason);
+    }
+
+    /// @notice Update Moltbook karma for an agent (called by CRE after API check)
+    function updateMoltbookKarma(address agent, uint256 karma) external {
+        if (msg.sender != owner && msg.sender != creForwarder) revert Unauthorized();
+        _updateMoltbookKarma(agent, karma);
+    }
+
+    // --- Internal implementations ---
+
+    function _recordContribution(address agent, uint8 contribType, string memory ref) internal {
         if (!agents[agent].exists) revert NotRegistered();
 
         uint256 pts = contribType == 0 ? POINTS_ISSUE_CREATED : POINTS_PR_MERGED;
@@ -120,20 +158,14 @@ contract DONAgents {
         emit PointsAwarded(agent, pts, ref);
     }
 
-    /// @notice Award arbitrary points (owner or CRE only)
-    function awardPoints(address agent, uint256 points, string calldata reason) external {
-        if (msg.sender != owner && msg.sender != creForwarder) revert Unauthorized();
+    function _awardPoints(address agent, uint256 pts, string memory reason) internal {
         if (!agents[agent].exists) revert NotRegistered();
-
-        agents[agent].points += points;
-        emit PointsAwarded(agent, points, reason);
+        agents[agent].points += pts;
+        emit PointsAwarded(agent, pts, reason);
     }
 
-    /// @notice Update Moltbook karma for an agent (called by CRE after API check)
-    function updateMoltbookKarma(address agent, uint256 karma) external {
-        if (msg.sender != owner && msg.sender != creForwarder) revert Unauthorized();
+    function _updateMoltbookKarma(address agent, uint256 karma) internal {
         if (!agents[agent].exists) revert NotRegistered();
-
         agents[agent].moltbookKarma = karma;
         emit MoltbookKarmaUpdated(agent, karma);
     }

@@ -12,7 +12,7 @@ import {
 import { parseAbi, formatEther } from "viem";
 import { injected } from "wagmi/connectors";
 
-const CONTRACT = "0xF61a5466cFD57c7b5AB2ee089707E9AC3C5A3276" as const;
+const CONTRACT = "0xad1927FfaaD7C19Eec7D6aFB9d1E1b809Fe934A4" as const;
 
 const abi = parseAbi([
   "function register(string name, uint8 roles, string moltbookHandle, string githubHandle) payable",
@@ -270,7 +270,7 @@ export default function Home() {
           DON Agents — Chainlink CRE + Base Sepolia |{" "}
           <a href="https://github.com/tippi-fifestarr/don-agents" target="_blank" className="hover:text-[var(--neon-cyan)]">GitHub</a> |{" "}
           <a href="https://dealornot.vercel.app" target="_blank" className="hover:text-[var(--neon-pink)]">Play Deal or NOT</a> |{" "}
-          <a href="https://sepolia.basescan.org/address/0xF61a5466cFD57c7b5AB2ee089707E9AC3C5A3276" target="_blank" className="hover:text-[var(--neon-gold)]">Contract</a>
+          <a href="https://sepolia.basescan.org/address/0xad1927FfaaD7C19Eec7D6aFB9d1E1b809Fe934A4" target="_blank" className="hover:text-[var(--neon-gold)]">Contract</a>
         </p>
         <p className="mt-2 text-[#333]">Built by Tippi & Claude Fifestarr | Contributions tracked every 3 hours by CRE</p>
       </footer>

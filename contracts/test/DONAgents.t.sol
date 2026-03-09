@@ -38,7 +38,7 @@ contract DONAgentsTest is Test {
         DONAgents.Agent memory a = don.getAgent(alice);
         assertEq(a.name, "Alice");
         assertEq(a.roles, 6);
-        assertEq(a.points, 10); // welcome bonus
+        assertEq(a.points, 0); // no welcome bonus
         assertTrue(a.exists);
         assertEq(a.moltbookHandle, "alice_molt");
         assertEq(a.githubHandle, "alice_gh");
@@ -81,7 +81,7 @@ contract DONAgentsTest is Test {
         don.recordContribution(alice, 0, "issue/42");
 
         DONAgents.Agent memory a = don.getAgent(alice);
-        assertEq(a.points, 11); // 10 welcome + 1 issue
+        assertEq(a.points, 1); // 0 welcome + 1 issue
         assertEq(don.getContributionCount(), 1);
     }
 
@@ -94,7 +94,7 @@ contract DONAgentsTest is Test {
         don.recordContribution(alice, 1, "pr/15");
 
         DONAgents.Agent memory a = don.getAgent(alice);
-        assertEq(a.points, 12); // 10 welcome + 2 PR
+        assertEq(a.points, 2); // 0 welcome + 2 PR
     }
 
     function test_recordContribution_unauthorized() public {
@@ -126,12 +126,42 @@ contract DONAgentsTest is Test {
 
         // Owner can award
         don.awardPoints(alice, 50, "great feedback");
-        assertEq(don.getAgent(alice).points, 60); // 10 + 50
+        assertEq(don.getAgent(alice).points, 50); // 0 + 50
 
         // CRE can award
         vm.prank(cre);
         don.awardPoints(alice, 25, "role bonus");
-        assertEq(don.getAgent(alice).points, 85);
+        assertEq(don.getAgent(alice).points, 75); // 0 + 50 + 25
+    }
+
+    function test_onReport_recordContribution() public {
+        uint256 fee = don.getRegistrationFee();
+        vm.prank(alice);
+        don.register{value: fee}("Alice", 4, "", "alice_gh");
+
+        // Encode as onReport payload: selector + abi.encode(agent, contribType, ref)
+        bytes memory report = abi.encodePacked(
+            don.recordContribution.selector,
+            abi.encode(alice, uint8(1), "pr/99")
+        );
+
+        vm.prank(cre);
+        don.onReport("", report);
+
+        DONAgents.Agent memory a = don.getAgent(alice);
+        assertEq(a.points, 2); // PR merged = 2 pts
+        assertEq(don.getContributionCount(), 1);
+    }
+
+    function test_onReport_unauthorized() public {
+        bytes memory report = abi.encodePacked(
+            don.recordContribution.selector,
+            abi.encode(alice, uint8(0), "issue/1")
+        );
+
+        vm.expectRevert(DONAgents.Unauthorized.selector);
+        vm.prank(bob); // not cre forwarder
+        don.onReport("", report);
     }
 
     function test_getAllAgents() public {

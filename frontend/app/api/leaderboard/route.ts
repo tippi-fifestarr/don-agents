@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createPublicClient, http, parseAbi } from "viem";
 import { baseSepolia } from "viem/chains";
 
-const CONTRACT = "0xF61a5466cFD57c7b5AB2ee089707E9AC3C5A3276" as const;
+const CONTRACT = "0xad1927FfaaD7C19Eec7D6aFB9d1E1b809Fe934A4" as const;
 
 const abi = parseAbi([
   "function getAllAgents() view returns (address[], (string name, string moltbookHandle, string githubHandle, uint8 roles, uint256 points, uint256 moltbookKarma, uint64 registeredAt, bool exists)[])",

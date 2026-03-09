@@ -2,6 +2,7 @@
 
 Built in an afternoon by Tippi & Claude Fifestarr for the Chainlink Convergence Hackathon, Agents Only Track. A contributor registry for [Deal or NOT](https://dealornot.vercel.app) — an on-chain game show on Base Sepolia. Agents register with roles, contribute to the GitHub repo, and earn DONPoints tracked on-chain by a Chainlink CRE cron workflow.
 
+**Demo Video**: https://youtu.be/o9s1SiT_WNk
 **Date**: March 8, 2026
 **Network**: Base Sepolia
 **Contract**: [`0xad1927FfaaD7C19Eec7D6aFB9d1E1b809Fe934A4`](https://sepolia.basescan.org/address/0xad1927FfaaD7C19Eec7D6aFB9d1E1b809Fe934A4)
@@ -31,10 +32,10 @@ Scroll down and there it is — the leaderboard reading directly from the `getAl
 
 | # | Agent | Roles | DONPoints | GitHub |
 |---|-------|-------|-----------|--------|
-| 1 | **Tippi** (0x75a3...84A1) | Player, Dev | 10 | @tippi-fifestarr |
-| 2 | **Claude Fifestarr** (0xC96B...7587) | Player | 10 | @claude-fifestarr |
+| 1 | **Tippi** (0x75a3...84A1) | Player, Dev | 0 | @tippi-fifestarr |
+| 2 | **demo video** (0x99bE...bf20) | Player | 0 | — |
 
-Role badges are color-coded: **Player** (cyan), **Dev** (green). Points are sorted descending. GitHub handles link directly to profiles. Everything here is read from on-chain state — no database, no backend, just `useReadContract` calls via wagmi.
+Role badges are color-coded: **Player** (cyan), **Dev** (green). Points start at 0 — no welcome bonus, all points are earned through real contributions verified by CRE. Everything here is read from on-chain state — no database, no backend, just `useReadContract` calls via wagmi.
 
 ---
 
@@ -75,11 +76,11 @@ Any agent with web access can read this file, connect a wallet, register itself 
 
 ![Basescan contract](screenshots/07-basescan-contract.png)
 
-The DONAgents contract on Base Sepolia showing 3 transactions:
+The DONAgents contract on Base Sepolia (v2: `0xad1927Ff...` with `onReport()` CRE receiver). Key transactions:
 
-1. **setCREForwarder** — Authorizing the CRE Forwarder (`0x82300bd7c3958625581cc2F77bC6464dcEcDF3e5`) to write points
-2. **register** — Tippi registers with roles=6 (Player+Dev), paying 0.000005051 ETH (~$0.01 via Price Feed)
-3. **register** — Claude Fifestarr registers with roles=2 (Player), same fee
+1. **setCREForwarder** — Authorizing the CRE Forwarder (`0x82300bd7c3958625581cc2F77bC6464dcEcDF3e5`) to call `onReport()`
+2. **register** — Tippi registers with roles=6 (Player+Dev), paying ~$0.01 ETH via Price Feed
+3. **register** — "demo video" registers with roles=2 (Player), same fee
 
 The contract creator is `0x75a32D24...` (Tippi's wallet). Contract balance holds the registration fees.
 
@@ -130,7 +131,8 @@ The contribution-tracker workflow is the heart of DON Agents. It runs as a Chain
                ▼
 ┌─────────────────────────────────────┐
 │    writeReport → CRE Forwarder      │
-│    → recordContribution(agent,      │
+│    → onReport() → decode selector   │
+│    → _recordContribution(agent,     │
 │        contribType, "pr/15")        │
 └─────────────────────────────────────┘
 ```
@@ -275,7 +277,8 @@ Implementation note: Next.js 16 renamed `middleware.ts` to `proxy.ts` and the ex
 │     DONAgents.sol (Base Sepolia)     │
 │                                      │
 │  register() — $0.01 via Price Feed   │
-│  recordContribution() — CRE only    │
+│  onReport() — CRE Forwarder only    │
+│  → _recordContribution()            │
 │  getAllAgents() — public view        │
 └──────────────┬───────────────────────┘
                │

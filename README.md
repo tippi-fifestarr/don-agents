@@ -42,7 +42,7 @@ cre workflow simulate ./contribution-tracker --non-interactive --trigger-index 0
 ```
 contracts/          Foundry — DONAgents.sol + tests + deploy script
   src/DONAgents.sol   Smart contract (register, recordContribution, Price Feed)
-  test/               12 tests passing
+  test/               14 tests passing
   script/             Deploy script for Base Sepolia
 workflows/          CRE workflows
   project.yaml        CRE project settings
